@@ -29,7 +29,7 @@ const Data = [
 
 const HowitWorks = () => {
   return (
-    <div className="bg-secondary px-20 py-14 flex items-start gap-40">
+    <div id="how-it-works" className="bg-secondary px-20 py-14 flex items-start gap-40">
       <div>
         <h2 className="text-[63px] text-primary font-semibold mt-20 ">
           How it Works

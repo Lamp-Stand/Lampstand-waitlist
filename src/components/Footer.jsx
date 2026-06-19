@@ -15,19 +15,43 @@ const Footer = () => {
         </p>
         <div className="flex gap-15 items-start ">
           <ul className="flex flex-col gap-4">
-            <li>About</li>
-            <li>How it Works</li>
-            <li>Paths</li>
-            <li>Why it Matters</li>
+            <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
+              <a href="#about" className="block w-full h-full">About</a>
+            </li>
+            <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
+              <a href="#how-it-works" className="block w-full h-full">How it Works</a>
+            </li>
+            <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
+              <a href="#path" className="block w-full h-full">Paths</a>
+            </li>
+            <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
+              <a href="#matters" className="block w-full h-full">Why it Matters</a>
+            </li>
           </ul>
           <ul className="flex flex-col gap-4">
-            <li>Join the waitlist</li>
-            <li>Contact Us</li>
+            <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
+              Join the waitlist
+            </li>
+            <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
+              Contact Us
+            </li>
           </ul>
           <div className="flex gap-5">
-            <img src="facebook.svg" alt="Facebook" className="w-6" />
-            <img src="x.svg" alt="Twitter" className="w-6" />
-            <img src="ig.svg" alt="Instagram" className="w-6" />
+            <img
+              src="facebook.svg"
+              alt="Facebook"
+              className="w-6 cursor-pointer transition-all duration-300 hover:scale-125 hover:-translate-y-1 opacity-80 hover:opacity-100"
+            />
+            <img
+              src="x.svg"
+              alt="Twitter"
+              className="w-6 cursor-pointer transition-all duration-300 hover:scale-125 hover:-translate-y-1 opacity-80 hover:opacity-100"
+            />
+            <img
+              src="ig.svg"
+              alt="Instagram"
+              className="w-6 cursor-pointer transition-all duration-300 hover:scale-125 hover:-translate-y-1 opacity-80 hover:opacity-100"
+            />
           </div>
         </div>
       </div>

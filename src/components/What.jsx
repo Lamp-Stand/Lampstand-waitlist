@@ -1,6 +1,6 @@
 const What = () => {
   return (
-    <div className="bg-primary text-white px-20 py-14">
+    <div id="about" className="bg-primary text-white px-20 py-14">
       <h2 className="text-[68px] font-semibold ">WHAT LAMPSTAND IS...</h2>
       <h3 className="font-semibold text-[28px] pt-5">
         A clearer way to understand Scripture.

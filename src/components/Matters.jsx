@@ -1,6 +1,6 @@
 const Matters = () => {
   return (
-    <div className="px-20 py-14">
+    <div id="matters" className="px-20 py-14">
       <div className="bg-primary flex flex-col items-center justify-center rounded-2xl  text-white h-78.25">
         <h3 className="text-[63px] font-semibold ">Why it Matters..</h3>
         <p className="text-[20px] font-medium">

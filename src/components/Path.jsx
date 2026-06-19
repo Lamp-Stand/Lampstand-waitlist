@@ -1,6 +1,6 @@
 const Path = () => {
   return (
-    <div className="bg-[#F9FAFB] px-20 py-14">
+    <div id="path" className="bg-[#F9FAFB] px-20 py-14">
       <h3 className="text-[63px] text-primary font-semibold -tracking-3">
         Path Preview
       </h3>
