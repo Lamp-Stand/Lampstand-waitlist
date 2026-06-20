@@ -1,34 +1,41 @@
 const Footer = () => {
   return (
-    <footer className="bg-primary text-white px-20 py-14">
+    <footer className="bg-primary text-white px-6 lg:px-20 py-10 lg:py-14">
       <div className="flex justify-center">
-        <img src="foot.svg" alt="footer icon" />
+        <img src="foot.svg" alt="footer icon" className="w-150  lg:w-auto" />
       </div>
-      <div className="flex justify-between border-b border-[#6B7280] pt-30 pb-15">
-        <p>
-          Lampstand is a guided Bible study app built around <br /> one goal —
-          helping you understand Scripture clearly, <br /> without the
-          overwhelm. Each path takes seven days. <br /> Each session takes ten
-          minutes. And every step is <br />
-          centered on revealing who God is, so you can trust <br /> Him more
-          when life gets hard.
+      <div className="flex flex-col lg:flex-row justify-between border-b border-[#6B7280] pt-10 lg:pt-30 pb-8 lg:pb-15 gap-8 lg:gap-0">
+        <p className="text-sm lg:text-base max-w-sm">
+          Lampstand is a guided Bible study app built around one goal — helping
+          you understand Scripture clearly, without the overwhelm. Each path
+          takes seven days. Each session takes ten minutes. And every step is
+          centered on revealing who God is, so you can trust Him more when life
+          gets hard.
         </p>
-        <div className="flex gap-15 items-start ">
-          <ul className="flex flex-col gap-4">
+        <div className="flex flex-col sm:flex-row gap-8 lg:gap-15 items-start">
+          <ul className="flex flex-col gap-4 text-sm lg:text-base">
             <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
-              <a href="#about" className="block w-full h-full">About</a>
+              <a href="#about" className="block w-full h-full">
+                About
+              </a>
             </li>
             <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
-              <a href="#how-it-works" className="block w-full h-full">How it Works</a>
+              <a href="#how-it-works" className="block w-full h-full">
+                How it Works
+              </a>
             </li>
             <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
-              <a href="#path" className="block w-full h-full">Paths</a>
+              <a href="#path" className="block w-full h-full">
+                Paths
+              </a>
             </li>
             <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
-              <a href="#matters" className="block w-full h-full">Why it Matters</a>
+              <a href="#matters" className="block w-full h-full">
+                Why it Matters
+              </a>
             </li>
           </ul>
-          <ul className="flex flex-col gap-4">
+          <ul className="flex flex-col gap-4 text-sm lg:text-base">
             <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
               Join the waitlist
             </li>
@@ -55,7 +62,9 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <p className="text-center pt-5">Lampstand© 2026. All Right Reserved</p>
+      <p className="text-center pt-5 text-sm lg:text-base">
+        Lampstand© 2026. All Right Reserved
+      </p>
     </footer>
   );
 };
