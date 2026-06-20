@@ -1,13 +1,21 @@
+import { motion } from "framer-motion";
+
 const Problems = () => {
   return (
     <div className="flex flex-col-reverse lg:flex-row items-start px-6 lg:px-20 py-10 lg:py-14 gap-10 lg:gap-20">
-      <div className="space-y-6 w-full lg:w-auto">
+      <motion.div
+        className="space-y-6 w-full lg:w-auto"
+        initial={{ opacity: 0, x: -50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
+      >
         <h4 className="text-[#52525B] text-[16px] lg:text-[20px]">
           THE PROBLEM
         </h4>
         <h5 className="text-[24px] lg:text-[32px] font-semibold text-primary leading-tight">
-          Many Christians want to go deeper,
-          <br className="hidden md:block" /> but don't know where to start.
+          Many Christians want to go deeper, <br className="hidden md:block" />{" "}
+          but don't know where to start.
         </h5>
         <div className="space-y-6 font-manrope text-tetiary text-sm lg:text-base">
           <p>
@@ -36,10 +44,20 @@ const Problems = () => {
             Lampstand was built to bridge that gap.
           </p>
         </div>
-      </div>
-      <div className="flex justify-end md:pl-30 w-full lg:w-auto">
-        <img src="/prob.svg" alt="Image" className="" />
-      </div>
+      </motion.div>
+      <motion.div
+        className="flex justify-center w-full lg:w-auto pl-40"
+        initial={{ opacity: 0, x: 50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
+      >
+        <img
+          src="/prob.svg"
+          alt="Image"
+          className="w-full max-w-xs lg:max-w-none"
+        />
+      </motion.div>
     </div>
   );
 };

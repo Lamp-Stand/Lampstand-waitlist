@@ -1,8 +1,16 @@
+import { motion } from "framer-motion";
+
 const Footer = () => {
   return (
-    <footer className="bg-primary text-white px-6 lg:px-20 py-10 lg:py-14">
+    <motion.footer
+      className="bg-primary text-white px-6 lg:px-20 py-10 lg:py-14"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
       <div className="flex justify-center">
-        <img src="foot.svg" alt="footer icon" className="w-150  lg:w-auto" />
+        <img src="foot.svg" alt="footer icon" className="w-32 lg:w-auto" />
       </div>
       <div className="flex flex-col lg:flex-row justify-between border-b border-[#6B7280] pt-10 lg:pt-30 pb-8 lg:pb-15 gap-8 lg:gap-0">
         <p className="text-sm lg:text-base max-w-sm">
@@ -65,7 +73,7 @@ const Footer = () => {
       <p className="text-center pt-5 text-sm lg:text-base">
         Lampstand© 2026. All Right Reserved
       </p>
-    </footer>
+    </motion.footer>
   );
 };
 

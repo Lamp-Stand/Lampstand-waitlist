@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import Button from "./ui/Button";
 import { Menu, X } from "lucide-react";
 
@@ -6,7 +7,12 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 z-50 w-full bg-white/95 backdrop-blur-sm flex items-center justify-between px-6 md:px-14 py-4 md:py-2 shadow-sm">
+    <motion.nav
+      className="fixed top-0 left-0 z-50 w-full bg-white/95 backdrop-blur-sm flex items-center justify-between px-6 md:px-14 py-4 md:py-2 shadow-sm"
+      initial={{ y: -60, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    >
       <img src="/logo.svg" alt="Lampstand Logo" className="h-6 md:h-8" />
 
       {/* Desktop Menu */}
@@ -87,7 +93,7 @@ const Navbar = () => {
           </a>
         </div>
       )}
-    </nav>
+    </motion.nav>
   );
 };
 

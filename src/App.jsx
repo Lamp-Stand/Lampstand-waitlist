@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
@@ -7,20 +9,39 @@ import HowitWorks from "./components/HowitWorks";
 import Wait from "./components/Wait";
 import Matters from "./components/Matters";
 import Path from "./components/Path";
+import SplashScreen from "./components/SplashScreen";
 
 const App = () => {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Show splash for 2.2s then fade it out
+    const timer = setTimeout(() => setLoading(false), 2200);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <div>
-      <Navbar />
-      <Hero />
-      <What />
-      <Problems />
-      <HowitWorks />
-      <Path />
-      <Matters />
-      <Wait />
-      <Footer />
-    </div>
+    <>
+      <AnimatePresence>
+        {loading && <SplashScreen key="splash" />}
+      </AnimatePresence>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: loading ? 0 : 1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
+        <Navbar />
+        <Hero />
+        <What />
+        <Problems />
+        <HowitWorks />
+        <Path />
+        <Matters />
+        <Wait />
+        <Footer />
+      </motion.div>
+    </>
   );
 };
 

@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import Card from "./ui/Card";
 
 const Data = [
@@ -27,13 +28,37 @@ const Data = [
   },
 ];
 
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
+
 const HowitWorks = () => {
   return (
     <div
       id="how-it-works"
-      className="bg-secondary px-2 lg:px-20 py-10 lg:py-14 flex flex-col lg:flex-row items-start gap-10 lg:gap-40"
+      className="bg-secondary px-6 lg:px-20 py-10 lg:py-14 flex flex-col lg:flex-row items-start gap-10 lg:gap-40"
     >
-      <div className="w-full lg:w-auto px-4 md:px-0">
+      <motion.div
+        className="w-full lg:w-auto"
+        initial={{ opacity: 0, x: -50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
+      >
         <h2 className="text-[40px] lg:text-[63px] text-primary font-semibold lg:mt-20">
           How it Works
         </h2>
@@ -42,20 +67,28 @@ const HowitWorks = () => {
           <br className="hidden md:block" /> reading God's Word to understanding
           and trusting Him more <br className="hidden md:block" /> deeply.
         </p>
-      </div>
-      <div className="grid grid-cols-2 sm:grid-cols-2 gap-2 md:gap-4 w-full lg:w-auto">
+      </motion.div>
+
+      <motion.div
+        className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full lg:w-auto"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+      >
         {Data.map((item, index) => (
-          <Card
-            key={index}
-            pic={item.pic}
-            title={item.title}
-            description={item.description}
-            className={`w-full lg:w-69.75 ${index === 0 ? "bg-primary" : "bg-white"}`}
-            titleClass={index === 0 ? "text-white" : "text-[#535353]"}
-            descClass={index === 0 ? "text-white" : "text-accent"}
-          />
+          <motion.div key={index} variants={cardVariants}>
+            <Card
+              pic={item.pic}
+              title={item.title}
+              description={item.description}
+              className={`w-full lg:w-69.75 ${index === 0 ? "bg-primary" : "bg-white"}`}
+              titleClass={index === 0 ? "text-white" : "text-[#535353]"}
+              descClass={index === 0 ? "text-white" : "text-accent"}
+            />
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 };
