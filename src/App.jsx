@@ -26,7 +26,7 @@ const App = () => {
         {loading && <SplashScreen key="splash" />}
       </AnimatePresence>
 
-      <motion.div
+      <motion.main
         initial={{ opacity: 0 }}
         animate={{ opacity: loading ? 0 : 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
@@ -40,7 +40,7 @@ const App = () => {
         <Matters />
         <Wait />
         <Footer />
-      </motion.div>
+      </motion.main>
     </>
   );
 };

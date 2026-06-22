@@ -83,9 +83,9 @@ const Hero = () => {
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
             <div className="space-y-4 w-full text-left">
-              <h1 className="text-[25px] font-semibold text-primary leading-tight">
+              <h2 className="text-[25px] font-semibold text-primary leading-tight">
                 Clarity for every believer who wants to go deeper.
-              </h1>
+              </h2>
               <p className="text-accent text-sm">
                 Lampstand guides you through structured 7-day Scripture paths —
                 calm, clear, and centered on the character of God

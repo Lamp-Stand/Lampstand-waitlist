@@ -52,21 +52,50 @@ const Footer = () => {
             </li>
           </ul>
           <div className="flex gap-5">
-            <img
-              src="facebook.svg"
-              alt="Facebook"
-              className="w-6 cursor-pointer transition-all duration-300 hover:scale-125 hover:-translate-y-1 opacity-80 hover:opacity-100"
-            />
-            <img
-              src="x.svg"
-              alt="Twitter"
-              className="w-6 cursor-pointer transition-all duration-300 hover:scale-125 hover:-translate-y-1 opacity-80 hover:opacity-100"
-            />
-            <img
-              src="ig.svg"
-              alt="Instagram"
-              className="w-6 cursor-pointer transition-all duration-300 hover:scale-125 hover:-translate-y-1 opacity-80 hover:opacity-100"
-            />
+            <a
+              href="https://www.tiktok.com/@lampstandapp?_r=1&_t=ZS-96DiXzWtqgZ"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="tiktok.svg"
+                alt="TikTok"
+                className="w-6 cursor-pointer transition-all duration-300 hover:scale-125 hover:-translate-y-1 opacity-80 hover:opacity-100"
+              />
+            </a>
+            <a
+              href="https://x.com/lampstandapp?s=21"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="x.svg"
+                alt="Twitter"
+                className="w-6 cursor-pointer transition-all duration-300 hover:scale-125 hover:-translate-y-1 opacity-80 hover:opacity-100"
+              />
+            </a>
+            <a
+              href="https://www.instagram.com/lampstandapp?igsh=OW1paWI5NWVoOTht&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="ig.svg"
+                alt="Instagram"
+                className="w-6 cursor-pointer transition-all duration-300 hover:scale-125 hover:-translate-y-1 opacity-80 hover:opacity-100"
+              />
+            </a>
+            <a
+              href="https://youtube.com/@lampstand4u?si=1NSYFP_lUBnvQQen"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="youtube.svg"
+                alt="YouTube"
+                className="w-6 cursor-pointer transition-all duration-300 hover:scale-125 hover:-translate-y-1 opacity-80 hover:opacity-100"
+              />
+            </a>
           </div>
         </div>
       </div>

@@ -5,6 +5,11 @@
   font-family: "Inter", sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
 @theme {
   --color-primary: #335e78;
   --color-secondary: #d4dde3;
