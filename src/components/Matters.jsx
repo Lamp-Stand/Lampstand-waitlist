@@ -45,7 +45,7 @@ const Matters = () => {
     "When life gets hard, what holds you steady is not what you've read — it's what you've understood.";
 
   return (
-    <div id="matters" className="px-6 lg:px-20 py-10 lg:py-14" ref={ref}>
+    <div id="matters" className=" bg-[#F9FAFB] px-6 lg:px-20 py-10 lg:py-14" ref={ref}>
       <motion.div
         className="bg-primary flex flex-col items-center justify-center rounded-2xl text-white h-auto py-12 lg:py-0 lg:h-78.25 px-6 lg:px-0"
         initial={{ opacity: 0, scale: 0.95 }}
