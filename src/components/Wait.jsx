@@ -1,8 +1,45 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { useMutation } from "convex/react";
+import { api } from "../../../frontend/convex/_generated/api";
+import { motion, AnimatePresence } from "framer-motion";
 import Input from "./ui/Input";
 import Button from "./ui/Button";
 
 const Wait = () => {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null); // null | 'success' | 'already' | 'error'
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const joinWaitlist = useMutation(api.waitlist.join);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const targetEmail = email.trim();
+    if (!targetEmail) return;
+
+    setLoading(true);
+    setStatus(null);
+    setErrorMessage("");
+
+    try {
+      const result = await joinWaitlist({ email: targetEmail });
+      if (result.success) {
+        if (result.alreadyExists) {
+          setStatus("already");
+        } else {
+          setStatus("success");
+          setEmail("");
+        }
+      }
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(err instanceof Error ? err.message : String(err));
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div
       id="wait"
@@ -38,17 +75,65 @@ const Wait = () => {
           </p>
         </motion.div>
         <motion.div
-          className="flex flex-col sm:flex-row gap-4 sm:gap-5 w-full sm:w-auto"
+          className="flex flex-col gap-3 w-full sm:w-auto items-center lg:items-start"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         >
-          <Input className="pl-4 py-3 sm:py-2 w-full sm:w-100 bg-white" />
-          <Button
-            title="Join the waitlist"
-            className="px-8 py-3 sm:py-2.5 w-full sm:w-auto"
-          />
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 sm:gap-5 w-full sm:w-auto">
+            <Input
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              disabled={loading}
+              required
+              className="pl-4 py-3 sm:py-2 w-full sm:w-100 bg-white text-black"
+            />
+            <Button
+              type="submit"
+              disabled={loading}
+              title={loading ? "Joining..." : "Join the waitlist"}
+              className="px-8 py-3 sm:py-2.5 w-full sm:w-auto"
+            />
+          </form>
+
+          <div className="h-6">
+            <AnimatePresence mode="wait">
+              {status === "success" && (
+                <motion.p
+                  key="success"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="text-emerald-600 font-semibold text-[13px]"
+                >
+                  Welcome! You've joined the early access waitlist.
+                </motion.p>
+              )}
+              {status === "already" && (
+                <motion.p
+                  key="already"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="text-[#345A70] font-semibold text-[13px]"
+                >
+                  You are already on the early access waitlist!
+                </motion.p>
+              )}
+              {status === "error" && (
+                <motion.p
+                  key="error"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="text-red-500 font-semibold text-[13px]"
+                >
+                  {errorMessage || "An error occurred. Please try again."}
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </div>
         </motion.div>
       </div>
     </div>

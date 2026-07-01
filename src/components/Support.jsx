@@ -31,13 +31,13 @@ const Support = () => {
           
           <div className="flex border border-[#345A70] rounded-[4px] mb-8 mx-auto w-[85%] overflow-hidden p-1">
             <button 
-              className={`flex-1 py-2 text-[15px] font-medium transition-colors ${donationType === 'One-Time' ? 'bg-[#345A70] text-white' : 'bg-transparent text-[#535353]'}`}
+              className={`flex-1 py-2 text-[15px] font-medium transition-colors cursor-pointer ${donationType === 'One-Time' ? 'bg-[#345A70] text-white' : 'bg-transparent text-[#535353]'}`}
               onClick={() => setDonationType('One-Time')}
             >
               One-Time
             </button>
             <button 
-              className={`flex-1 py-2 text-[15px] font-medium transition-colors ${donationType === 'Monthly' ? 'bg-[#345A70] text-white' : 'bg-transparent text-[#535353]'}`}
+              className={`flex-1 py-2 text-[15px] font-medium transition-colors cursor-pointer ${donationType === 'Monthly' ? 'bg-[#345A70] text-white' : 'bg-transparent text-[#535353]'}`}
               onClick={() => setDonationType('Monthly')}
             >
               Monthly
@@ -50,7 +50,7 @@ const Support = () => {
               {[5, 15, 30].map((amount) => (
                 <button
                   key={amount}
-                  className={`py-3 rounded-[4px] border text-[18px] font-semibold transition-colors ${selectedAmount === amount && !customAmount ? 'border-[#345A70] text-[#345A70]' : 'border-gray-200 text-gray-500 hover:border-[#345A70] hover:text-[#345A70]'}`}
+                  className={`py-3 rounded-[4px] border text-[18px] font-semibold transition-colors cursor-pointer ${selectedAmount === amount && !customAmount ? 'border-[#345A70] text-[#345A70]' : 'border-gray-200 text-gray-500 hover:border-[#345A70] hover:text-[#345A70]'}`}
                   onClick={() => {
                     setSelectedAmount(amount);
                     setCustomAmount('');
@@ -76,9 +76,11 @@ const Support = () => {
             />
           </div>
 
-          <button className="w-full bg-[#345A70] text-white py-3.5 rounded-[4px] text-[16px] font-medium flex items-center justify-center gap-1.5 hover:bg-[#2b4b5e] transition-colors">
-            Give with <span className="font-bold text-[19px] tracking-tighter">stripe</span>
-          </button>
+          <a href="https://app.lampstandapp.net/" className="block w-full">
+            <button className="w-full bg-[#345A70] text-white py-3.5 rounded-[4px] text-[16px] font-medium flex items-center justify-center gap-1.5 hover:bg-[#2b4b5e] transition-colors cursor-pointer">
+              Wish to support? Give with Card
+            </button>
+          </a>
 
         </div>
       </motion.div>

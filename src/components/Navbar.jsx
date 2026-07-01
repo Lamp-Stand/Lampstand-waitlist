@@ -40,8 +40,8 @@ const Navbar = () => {
       </ul>
 
       <div className="hidden md:block">
-        <a href="#wait">
-          <Button title="Join the waitlist" className="px-8 py-2.5" />
+        <a href="https://app.lampstandapp.net/">
+          <Button title="Get Started" className="px-8 py-2.5" />
         </a>
       </div>
 
@@ -85,9 +85,9 @@ const Navbar = () => {
           >
             Why it Matters
           </a>
-          <a href="#wait" onClick={() => setIsOpen(false)}>
+          <a href="https://app.lampstandapp.net/" onClick={() => setIsOpen(false)}>
             <Button
-              title="Join the waitlist"
+              title="Get Started"
               className="w-full py-3 mt-2"
             />
           </a>
