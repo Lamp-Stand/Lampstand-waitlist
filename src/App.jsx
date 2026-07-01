@@ -14,6 +14,7 @@ import Support from "./components/Support";
 
 const App = () => {
   const [loading, setLoading] = useState(true);
+  const [waitlistEmail, setWaitlistEmail] = useState("");
 
   useEffect(() => {
     // Show splash for 2.2s then fade it out
@@ -33,14 +34,14 @@ const App = () => {
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
         <Navbar />
-        <Hero />
+        <Hero email={waitlistEmail} setEmail={setWaitlistEmail} />
         <What />
         <Problems />
         <HowitWorks />
         <Path />
         <Support />
         <Matters />
-        <Wait />
+        <Wait email={waitlistEmail} setEmail={setWaitlistEmail} />
         <Footer />
       </motion.main>
     </>

@@ -5,8 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Input from "./ui/Input";
 import Button from "./ui/Button";
 
-const Wait = () => {
-  const [email, setEmail] = useState("");
+const Wait = ({ email, setEmail }) => {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null); // null | 'success' | 'already' | 'error'
   const [errorMessage, setErrorMessage] = useState("");

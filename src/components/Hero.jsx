@@ -20,7 +20,11 @@ const slideRight = {
   },
 };
 
-const Hero = () => {
+const Hero = ({ email, setEmail }) => {
+  const handleScrollToWait = () => {
+    document.getElementById("wait")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="bg-[#F9FAFB]">
       {/* Desktop */}
@@ -52,9 +56,14 @@ const Hero = () => {
             custom={2}
             className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
           >
-            <Input className="pl-2 py-3 sm:py-2 w-full sm:w-80" />
+            <Input
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="pl-2 py-3 sm:py-2 w-full sm:w-80 bg-white text-black"
+            />
             <Button
               title="Join the waitlist"
+              onClick={handleScrollToWait}
               className="px-8 py-3 sm:py-2.5 w-full sm:w-auto"
             />
           </motion.div>
@@ -106,8 +115,16 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4, ease: "easeOut" }}
           >
-            <Input className="pl-2 py-2 w-50" />
-            <Button title="Join waitlist" className="px-6 py-2 w-full text-[12px]" />
+            <Input
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="pl-2 py-2 w-50 bg-white text-black"
+            />
+            <Button
+              title="Join waitlist"
+              onClick={handleScrollToWait}
+              className="px-6 py-2 w-full text-[12px]"
+            />
           </motion.div>
         </div>
       </div>
