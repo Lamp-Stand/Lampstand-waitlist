@@ -4,7 +4,12 @@ import { ConvexProvider, ConvexReactClient } from 'convex/react'
 import './index.css'
 import App from './App.jsx'
 
-const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL);
+const convexUrl = import.meta.env.VITE_CONVEX_URL;
+if (!convexUrl) {
+  console.warn("WARNING: VITE_CONVEX_URL environment variable is missing. Waitlist signups will be disabled.");
+}
+
+const convex = new ConvexReactClient(convexUrl || "https://placeholder.convex.cloud");
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
