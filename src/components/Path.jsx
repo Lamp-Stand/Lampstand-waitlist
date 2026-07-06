@@ -38,7 +38,7 @@ const Path = () => {
           </div>
         </motion.div>
         <motion.div
-          className="flex justify-center w-full lg:w-auto"
+          className="flex justify-center w-[360px] lg:w-auto"
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -47,7 +47,7 @@ const Path = () => {
           <img
             src="/preview.svg"
             alt="Image"
-            className="w-full max-w-xs lg:max-w-none"
+            className="w-[10000px]  lg:max-w-none"
           />
         </motion.div>
       </div>

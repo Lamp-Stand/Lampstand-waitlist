@@ -32,13 +32,13 @@ const Support = () => {
           <div className="flex border border-[#345A70] rounded-[4px] mb-8 mx-auto w-[85%] overflow-hidden p-1">
             <button 
               className={`flex-1 py-2 text-[15px] font-medium transition-colors cursor-pointer ${donationType === 'One-Time' ? 'bg-[#345A70] text-white' : 'bg-transparent text-[#535353]'}`}
-              onClick={() => setDonationType('One-Time')}
+              onClick={() => { setDonationType('One-Time'); setSelectedAmount(5); setCustomAmount(''); }}
             >
               One-Time
             </button>
             <button 
               className={`flex-1 py-2 text-[15px] font-medium transition-colors cursor-pointer ${donationType === 'Monthly' ? 'bg-[#345A70] text-white' : 'bg-transparent text-[#535353]'}`}
-              onClick={() => setDonationType('Monthly')}
+              onClick={() => { setDonationType('Monthly'); setSelectedAmount(3); setCustomAmount(''); }}
             >
               Monthly
             </button>
@@ -47,7 +47,7 @@ const Support = () => {
           <div className="mb-6">
             <label className="block text-[15px] font-medium text-[#535353] mb-3">Select an Amount</label>
             <div className="grid grid-cols-3 gap-3">
-              {[5, 15, 30].map((amount) => (
+              {(donationType === 'Monthly' ? [3, 7, 15] : [5, 15, 30]).map((amount) => (
                 <button
                   key={amount}
                   className={`py-3 rounded-[4px] border text-[18px] font-semibold transition-colors cursor-pointer ${selectedAmount === amount && !customAmount ? 'border-[#345A70] text-[#345A70]' : 'border-gray-200 text-gray-500 hover:border-[#345A70] hover:text-[#345A70]'}`}
