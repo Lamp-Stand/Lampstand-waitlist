@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const Path = () => {
   return (
-    <div id="path" className="bg-[#F9FAFB] px-6 lg:px-20 py-10 lg:py-14">
+    <div id="path" className="bg-[#F9FAFB] px-6 lg:px-20 py-10 lg:py-14 overflow-hidden">
       <motion.h3
         className="text-[40px] lg:text-[63px] text-primary font-semibold lg:-tracking-3"
         initial={{ opacity: 0, y: 30 }}
