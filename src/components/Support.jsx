@@ -1,10 +1,54 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { useAction } from 'convex/react'
+import { api } from '../convex/_generated/api'
 
 const Support = () => {
   const [donationType, setDonationType] = useState('One-Time')
   const [selectedAmount, setSelectedAmount] = useState(5)
   const [customAmount, setCustomAmount] = useState('')
+  const [isInitializing, setIsInitializing] = useState(false)
+
+  const initializeOneTime = useAction(api.donations.initializeOneTimeDonation)
+  const initializeMonthly = useAction(api.donations.initializeMonthlyDonation)
+
+  const handleSupportSubmit = async () => {
+    const amount = customAmount ? parseFloat(customAmount) : selectedAmount
+    if (!amount || isNaN(amount) || amount <= 0) {
+      alert("Please select or enter a valid amount.")
+      return
+    }
+
+    setIsInitializing(true)
+    try {
+      if (donationType === 'One-Time') {
+        const amountMinor = Math.round(amount * 100)
+        const { checkoutUrl } = await initializeOneTime({
+          currency: "USD",
+          amountMinor,
+          triggerContext: "landing_page",
+          returnUrl: window.location.origin,
+        })
+        window.location.href = checkoutUrl
+      } else {
+        let tierKey = `monthly_${amount}`
+        // Fallback to monthly_7 if it doesn't match one of the presets
+        if (amount !== 3 && amount !== 7 && amount !== 15) {
+          tierKey = "monthly_7"
+        }
+        const { checkoutUrl } = await initializeMonthly({
+          tierKey,
+          triggerContext: "landing_page",
+          returnUrl: window.location.origin,
+        })
+        window.location.href = checkoutUrl
+      }
+    } catch (error) {
+      alert(error instanceof Error ? error.message : String(error))
+    } finally {
+      setIsInitializing(false)
+    }
+  }
 
   return (
     <div id="support" className="px-6 lg:px-20 py-10 lg:py-20 flex flex-col lg:flex-row justify-between items-center lg:items-start gap-12 lg:gap-10 overflow-hidden">
@@ -76,11 +120,13 @@ const Support = () => {
             />
           </div>
 
-          <a href="https://app.lampstandapp.net/" className="block w-full">
-            <button className="w-full bg-[#345A70] text-white py-3.5 rounded-[4px] text-[16px] font-medium flex items-center justify-center gap-1.5 hover:bg-[#2b4b5e] transition-colors cursor-pointer">
-              Wish to support? Give with Card
-            </button>
-          </a>
+          <button 
+            onClick={handleSupportSubmit}
+            disabled={isInitializing}
+            className="w-full bg-[#345A70] text-white py-3.5 rounded-[4px] text-[16px] font-medium flex items-center justify-center gap-1.5 hover:bg-[#2b4b5e] transition-colors cursor-pointer disabled:opacity-50"
+          >
+            {isInitializing ? "Preparing checkout..." : "Wish to support? Give with Card"}
+          </button>
 
         </div>
       </motion.div>
