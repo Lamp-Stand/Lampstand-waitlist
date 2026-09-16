@@ -12,7 +12,7 @@ import Path from "./components/Path";
 import SplashScreen from "./components/SplashScreen";
 import Support from "./components/Support";
 
-const App = () => {
+const App = ({ prerender = false }) => {
   const [loading, setLoading] = useState(true);
   const [waitlistEmail, setWaitlistEmail] = useState("");
 
@@ -21,6 +21,25 @@ const App = () => {
     const timer = setTimeout(() => setLoading(false), 2200);
     return () => clearTimeout(timer);
   }, []);
+
+  const content = (
+    <>
+      <Navbar />
+      <Hero email={waitlistEmail} setEmail={setWaitlistEmail} />
+      <What />
+      <Problems />
+      <HowitWorks />
+      <Path />
+      <Support />
+      <Matters />
+      <Wait email={waitlistEmail} setEmail={setWaitlistEmail} />
+      <Footer />
+    </>
+  );
+
+  if (prerender) {
+    return <main>{content}</main>;
+  }
 
   return (
     <>
@@ -33,16 +52,7 @@ const App = () => {
         animate={{ opacity: loading ? 0 : 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
-        <Navbar />
-        <Hero email={waitlistEmail} setEmail={setWaitlistEmail} />
-        <What />
-        <Problems />
-        <HowitWorks />
-        <Path />
-        <Support />
-        <Matters />
-        <Wait email={waitlistEmail} setEmail={setWaitlistEmail} />
-        <Footer />
+        {content}
       </motion.main>
     </>
   );
