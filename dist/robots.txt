@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lampstandapp.com/sitemap.xml
+Sitemap: https://lampstandapp.net/sitemap.xml
