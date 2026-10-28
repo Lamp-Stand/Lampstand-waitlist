@@ -40,7 +40,7 @@ const Navbar = () => {
       </ul>
 
       <div className="hidden md:block">
-        <a href="https://app.lampstandapp.net/">
+        <a href="https://github.com/xynydomega/lampstandapp/releases/download/v1.0.2/LampStand-1.0.2.apk">
           <Button title="Get Started" className="px-8 py-2.5" />
         </a>
       </div>
