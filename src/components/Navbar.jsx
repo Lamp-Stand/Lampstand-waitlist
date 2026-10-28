@@ -85,7 +85,7 @@ const Navbar = () => {
           >
             Why it Matters
           </a>
-          <a href="https://app.lampstandapp.net/" onClick={() => setIsOpen(false)}>
+          <a href="https://github.com/xynydomega/lampstandapp/releases/download/v1.0.2/LampStand-1.0.2.apk" onClick={() => setIsOpen(false)}>
             <Button
               title="Get Started"
               className="w-full py-3 mt-2"
