@@ -63,14 +63,11 @@ const Wait = ({ email, setEmail }) => {
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
           <h4 className="text-[25px] lg:text-[40px] font-semibold text-primary leading-tight lg:leading-10">
-            Be the first to experience{" "}
-            <br className="hidden lg:block" />
-            Lampstand.
+            We’d love to hear from <br /> you.
           </h4>
           <p className="font-medium text-primary text-sm md:text-base">
-            We're opening early access to a small group of{" "}
-            <br className="hidden lg:block" /> believers. Drop your email and
-            we'll reach out <br className="hidden lg:block" /> when it's ready.
+            We're reaching to a small group of believers. Drop <br /> your email
+            and we'll reach out to get your <br /> feedback.
           </p>
         </motion.div>
         <motion.div
@@ -80,7 +77,10 @@ const Wait = ({ email, setEmail }) => {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         >
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 sm:gap-5 w-full sm:w-auto">
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col sm:flex-row gap-4 sm:gap-5 w-full sm:w-auto"
+          >
             <Input
               value={email}
               onChange={(e) => setEmail(e.target.value)}

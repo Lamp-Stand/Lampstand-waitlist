@@ -4,13 +4,10 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import What from "./components/What";
-import Problems from "./components/Problems";
 import HowitWorks from "./components/HowitWorks";
 import Wait from "./components/Wait";
-import Matters from "./components/Matters";
 import Path from "./components/Path";
 import SplashScreen from "./components/SplashScreen";
-import Support from "./components/Support";
 
 const App = ({ prerender = false }) => {
   const [loading, setLoading] = useState(true);
@@ -25,13 +22,10 @@ const App = ({ prerender = false }) => {
   const content = (
     <>
       <Navbar />
-      <Hero email={waitlistEmail} setEmail={setWaitlistEmail} />
+      <Hero />
       <What />
-      <Problems />
       <HowitWorks />
       <Path />
-      <Support />
-      <Matters />
       <Wait email={waitlistEmail} setEmail={setWaitlistEmail} />
       <Footer />
     </>
@@ -59,4 +53,3 @@ const App = ({ prerender = false }) => {
 };
 
 export default App;
- 
