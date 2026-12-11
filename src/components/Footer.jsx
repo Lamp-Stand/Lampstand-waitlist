@@ -10,7 +10,7 @@ const Footer = () => {
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <div className="flex justify-center">
-        <img src="foot.svg" alt="footer icon" className="w-32 lg:w-auto" />
+        <img src="foot.svg" alt="Lampstand logo" className="w-32 lg:w-auto" />
       </div>
       <div className="flex flex-col lg:flex-row justify-between border-b border-[#6B7280] pt-10 lg:pt-30 pb-8 lg:pb-15 gap-8 lg:gap-0">
         <p className="text-sm lg:text-base max-w-sm">
@@ -28,6 +28,11 @@ const Footer = () => {
               </a>
             </li>
             <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
+              <a href="#what" className="block w-full h-full">
+                What Believers Say
+              </a>
+            </li>
+            <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
               <a href="#how-it-works" className="block w-full h-full">
                 How it Works
               </a>
@@ -37,15 +42,10 @@ const Footer = () => {
                 Paths
               </a>
             </li>
-            <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
-              <a href="#matters" className="block w-full h-full">
-                Why it Matters
-              </a>
-            </li>
           </ul>
           <ul className="flex flex-col gap-4 text-sm lg:text-base">
             <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
-              Join the waitlist
+              <a href="#wait">Join the waitlist</a>
             </li>
             <li className="cursor-pointer transition-all duration-300 hover:text-accent hover:-translate-y-0.5">
               Contact Us
