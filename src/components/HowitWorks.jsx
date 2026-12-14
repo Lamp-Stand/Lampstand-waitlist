@@ -63,9 +63,9 @@ const HowitWorks = () => {
           How it Works
         </h2>
         <p className="text-accent text-sm lg:text-base mt-3 lg:mt-0">
-          A guided approach to Scripture that helps you move from{" "}
-          <br className="hidden md:block" /> reading God's Word to understanding
-          and trusting Him more <br className="hidden md:block" /> deeply.
+          Lampstand gives you a guided approach to Scripture that <br /> helps
+          you move from reading God’s Word to understanding <br /> and trusting
+          Him more deeply.
         </p>
       </motion.div>
 
