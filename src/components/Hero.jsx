@@ -53,6 +53,8 @@ const Hero = () => {
           >
             <a
               href="/downloads/LampStand-1.0.4.apk.zip"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-black text-white px-4 py-2.5 rounded-lg hover:bg-neutral-800 transition-colors"
             >
               <svg
@@ -78,6 +80,8 @@ const Hero = () => {
 
             <a
               href="https://app.lampstandapp.net"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-black text-white px-4 py-2.5 rounded-lg hover:bg-neutral-800 transition-colors"
             >
               <svg
@@ -144,6 +148,8 @@ const Hero = () => {
           <div className="grid grid-cols-2 gap-3 w-full">
             <a
               href="/downloads/LampStand-1.0.4.apk.zip"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 bg-black text-white w-full px-4 py-3 rounded-lg hover:bg-neutral-800 transition-colors"
             >
               <svg
@@ -169,6 +175,8 @@ const Hero = () => {
 
             <a
               href="https://app.lampstandapp.net"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 bg-black text-white w-full px-4 py-3 rounded-lg hover:bg-neutral-800 transition-colors"
             >
               <svg
