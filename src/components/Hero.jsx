@@ -137,63 +137,61 @@ const Hero = () => {
           </motion.div>
 
           <p className="text-accent text-sm leading-relaxed text-left">
-            Lampstand helps you understand the Bible, not just read it,
-            through short guided 7-day Scripture paths that reveal who God
-            is.
+            Lampstand helps you understand the Bible, not just read it, through
+            short guided 7-day Scripture paths that reveal who God is.
           </p>
 
           <div className="grid grid-cols-2 gap-3 w-full">
-              <a
-                href="#"
-                className="inline-flex items-center justify-center gap-2.5 bg-black text-white w-full px-4 py-3 rounded-lg hover:bg-neutral-800 transition-colors"
+            <a
+              href="/downloads/LampStand-1.0.4.apk.zip"
+              className="inline-flex items-center justify-center gap-2.5 bg-black text-white w-full px-4 py-3 rounded-lg hover:bg-neutral-800 transition-colors"
+            >
+              <svg
+                className="w-7 h-7 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                <svg
-                  className="w-7 h-7 shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                  <path d="M2 12h20" />
-                </svg>
-                <div className="flex flex-col text-left leading-tight">
-                  <span className="text-[9px] uppercase tracking-wider text-neutral-300">
-                    DOWNLOAD THE
-                  </span>
-                  <span className="text-sm font-medium">Android APK</span>
-                </div>
-              </a>
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                <path d="M2 12h20" />
+              </svg>
+              <div className="flex flex-col text-left leading-tight">
+                <span className="text-[9px] uppercase tracking-wider text-neutral-300">
+                  DOWNLOAD THE
+                </span>
+                <span className="text-sm font-medium">Android APK</span>
+              </div>
+            </a>
 
-              <a
-                href="#"
-                className="inline-flex items-center justify-center gap-2.5 bg-black text-white w-full px-4 py-3 rounded-lg hover:bg-neutral-800 transition-colors"
+            <a
+              href="https://app.lampstandapp.net"
+              className="inline-flex items-center justify-center gap-2.5 bg-black text-white w-full px-4 py-3 rounded-lg hover:bg-neutral-800 transition-colors"
+            >
+              <svg
+                className="w-6 h-6 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                <svg
-                  className="w-6 h-6 shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                  <path d="M2 12h20" />
-                </svg>
-                <div className="flex flex-col text-left leading-tight">
-                  <span className="text-[9px] uppercase tracking-wider text-neutral-300">
-                    OPEN THE
-                  </span>
-                  <span className="text-sm font-medium">Web App</span>
-                </div>
-              </a>
-            </div>
-
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                <path d="M2 12h20" />
+              </svg>
+              <div className="flex flex-col text-left leading-tight">
+                <span className="text-[9px] uppercase tracking-wider text-neutral-300">
+                  OPEN THE
+                </span>
+                <span className="text-sm font-medium">Web App</span>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </div>
