@@ -52,7 +52,7 @@ const Hero = () => {
             className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center lg:justify-start"
           >
             <a
-              href="#"
+              href="/downloads/LampStand-1.0.4.apk.zip"
               className="inline-flex items-center gap-3 bg-black text-white px-4 py-2.5 rounded-lg hover:bg-neutral-800 transition-colors"
             >
               <svg
@@ -77,7 +77,7 @@ const Hero = () => {
             </a>
 
             <a
-              href="https://www.lampstandapp.net/"
+              href="https://app.lampstandapp.net"
               className="inline-flex items-center gap-3 bg-black text-white px-4 py-2.5 rounded-lg hover:bg-neutral-800 transition-colors"
             >
               <svg
